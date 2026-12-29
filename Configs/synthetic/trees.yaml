@@ -1,0 +1,28 @@
+# Embedded trees: data/synthetic_maps/trees.rotsys, split by its split: lines.
+
+base:
+  data:
+    dataset: rotsys
+    path: data/synthetic_maps/trees.rotsys
+  model:
+    in_channels: 8
+    num_layers: 4
+    out_channels: 100
+  train:
+    batch_size: 16
+    grad_clip: 1.0
+    split_seed: 0
+    warmup_epochs: 10
+    weight_decay: 1.0e-05
+seeds: [0, 1, 2]
+
+cells:
+  trees_gin: {model: {dropout: 0.1, hidden_channels: 64, name: GIN, readout: mean}, train: {epochs: 600, lr: 0.003}}
+  trees_cgn_k1: {model: {dropout: 0.1, hidden_channels: 64, k: 1, name: CGN, readout: mean}, train: {epochs: 600, lr: 0.003}}
+  trees_cgn_k3_shuf: {data: {shuffle_rotation: true}, model: {dropout: 0.1, hidden_channels: 64, k: 3, name: CGN, readout: mean}, train: {epochs: 600, lr: 0.003}}
+  trees_ppgn: {model: {dropout: 0.0, hidden_channels: 64, name: PPGN, readout: mean, use_topology: false}, train: {epochs: 800, lr: 0.001}}
+  trees_tgnr_shuf: {data: {shuffle_rotation: true, ternary_triples: true}, model: {dropout: 0.0, hidden_channels: 64, name: TGN-R, readout: mean, use_topology: true}, train: {epochs: 800, lr: 0.001}}
+  trees_tgnd_shuf: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 1600, lr: 0.001}, data: {shuffle_rotation: true}}
+  trees_cgn_k3: {model: {dropout: 0.1, hidden_channels: 64, k: 3, name: CGN, readout: mean}, train: {epochs: 600, lr: 0.003}}
+  trees_tgnr: {data: {ternary_triples: true}, model: {dropout: 0.0, hidden_channels: 64, name: TGN-R, readout: mean, use_topology: true}, train: {epochs: 800, lr: 0.001}}
+  trees_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 1600, lr: 0.001}}

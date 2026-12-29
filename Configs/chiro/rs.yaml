@@ -1,0 +1,30 @@
+# ChIRo R/S classification. The *_single and *_joint cells are the two other readouts of Table 12,
+# each at the setting of its own hyperparameter search.
+
+base:
+  model:
+    dropout: 0.0
+  train:
+    epochs: 30
+    warmup_epochs: 3
+    weight_decay: 0.0
+    grad_clip: 1.0
+    checkpoint_metric: acc
+    split_seed: 0
+  data:
+    conformer_sampling: true
+    max_conformers: null
+seeds: [0, 1, 2]
+
+cells:
+  rs_cgn: {model: {name: CGN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, k: 3, equivariant_head: true}, train: {batch_size: 128, lr: 0.001}, data: {dataset: chiro_rs}}
+  rs_cgn_shuf: {model: {name: CGN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, k: 3, equivariant_head: true}, train: {batch_size: 128, lr: 0.001}, data: {dataset: chiro_rs, shuffle_rotation: true}}
+  rs_gin: {model: {name: GIN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7}, train: {batch_size: 128, lr: 0.001}, data: {dataset: chiro_rs}}
+  rs_cgn_k1: {model: {name: CGN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, k: 1}, train: {batch_size: 128, lr: 0.001}, data: {dataset: chiro_rs}}
+  rs_tgnr: {model: {name: TGN-R, in_channels: 41, hidden_channels: 64, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, use_topology: true, equivariant_head: true}, train: {batch_size: 64, lr: 0.001}, data: {dataset: chiro_rs, ternary_triples: true}}
+  rs_ppgn: {model: {name: PPGN, in_channels: 41, hidden_channels: 64, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, use_topology: false}, train: {batch_size: 64, lr: 0.001}, data: {dataset: chiro_rs, ternary_triples: true}}
+  rs_tgnr_shuf: {model: {name: TGN-R, in_channels: 41, hidden_channels: 64, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, use_topology: true, equivariant_head: true}, train: {batch_size: 64, lr: 0.001}, data: {dataset: chiro_rs, ternary_triples: true, shuffle_rotation: true}}
+  rs_cgn_single: {model: {name: CGN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, k: 3, equivariant_head: false}, train: {batch_size: 128, lr: 0.0003}, data: {dataset: chiro_rs}}
+  rs_cgn_joint: {model: {name: CGN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 8, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, k: 3, pair_head: true}, train: {batch_size: 128, lr: 0.0003}, data: {dataset: chiro_rs}}
+  rs_tgnr_single: {model: {name: TGN-R, in_channels: 41, hidden_channels: 64, out_channels: 1, num_layers: 4, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, use_topology: true, equivariant_head: false}, train: {batch_size: 64, lr: 0.0001}, data: {dataset: chiro_rs, ternary_triples: true}}
+  rs_tgnr_joint: {model: {name: TGN-R, in_channels: 41, hidden_channels: 128, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, use_topology: true, pair_head: true}, train: {batch_size: 64, lr: 0.0003}, data: {dataset: chiro_rs, ternary_triples: true}}

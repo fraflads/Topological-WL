@@ -1,0 +1,32 @@
+# MANTRA homeomorphism type and Betti numbers with (onehot) and without (nofeat) the degree, and orientability
+# without vertex features (with the degree it is tgnr_e100 of orientability.yaml).
+
+base:
+  model:
+    name: TGN-R
+    hidden_channels: 64
+    num_layers: 4
+    dropout: 0.0
+    readout: sum
+    use_topology: true
+  train:
+    batch_size: 128
+    lr: 0.001
+    weight_decay: 0.0
+    grad_clip: 1.0
+    split_seed: 0
+    epochs: 100
+    schedule: cosine
+    warmup_epochs: 5
+  data:
+    dataset: mantra
+    vmax: 10
+    ternary_triples: true
+seeds: [0, 1, 2, 3, 4]
+
+cells:
+  type_tgnr_onehot_e100: {model: {in_channels: 15, out_channels: 11}, data: {target: name}}
+  type_tgnr_nofeat_e100: {model: {in_channels: 1, out_channels: 11}, data: {target: name, features: constant}}
+  betti_tgnr_onehot_e100: {model: {in_channels: 15, out_channels: 3}, data: {target: betti}}
+  betti_tgnr_nofeat_e100: {model: {in_channels: 1, out_channels: 3}, data: {target: betti, features: constant}}
+  orientability_tgnr_nofeat_e100: {model: {in_channels: 1, out_channels: 1}, data: {features: constant}}

@@ -1,0 +1,26 @@
+# Timing for Table 3a and Table 4's MANTRA column: the main models of Configs/mantra/orientability.yaml at 10 epochs,
+# one seed, and TGN-D at the width and depth of TGN-R with batch size 64 (128 does not fit in the 10 GiB of our GPU).
+
+base:
+  model:
+    in_channels: 15
+    out_channels: 1
+    num_layers: 4
+    readout: sum
+  train:
+    batch_size: 128
+    lr: 0.001
+    weight_decay: 0.0
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    dataset: mantra
+    vmax: 10
+seeds: [0]
+
+cells:
+  mantra_gin: {model: {name: GIN, hidden_channels: 128, dropout: 0.5}, train: {epochs: 10, lr: 0.0003, schedule: constant, warmup_epochs: 0}}
+  mantra_ppgn: {model: {name: PPGN, hidden_channels: 64, dropout: 0.0, use_topology: false}, train: {epochs: 10, schedule: constant, warmup_epochs: 0}, data: {ternary_triples: true}}
+  mantra_cgn_k3: {model: {name: CGN, hidden_channels: 128, dropout: 0.5, k: 3}, train: {epochs: 10, lr: 0.0003, schedule: constant, warmup_epochs: 0}}
+  mantra_tgnr: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 10, schedule: constant, warmup_epochs: 0}, data: {ternary_triples: true}}
+  mantra_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 10, batch_size: 64, schedule: constant, warmup_epochs: 0}}

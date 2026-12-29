@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+
+# downloaded or built datasets (MANTRA, ChIRo); data/synthetic_maps and data/scale_timing ship with the repository
+/data/*
+!/data/synthetic_maps/
+!/data/scale_timing/
+
+# run outputs and tables
+Results/
+*.pt
+logs/
+

@@ -1,0 +1,31 @@
+# Genus of unseen graphs.
+
+base:
+  model:
+    in_channels: 16
+    out_channels: 6
+    num_layers: 4
+    readout: sum
+  train:
+    batch_size: 16
+    warmup_epochs: 10
+    weight_decay: 1.0e-05
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    dataset: synthetic_genus
+    path: data/synthetic_maps/synthetic_maps.json
+    instances_per_embedding: 2
+    seed: 0
+seeds: [0, 1, 2]
+
+cells:
+  genus_gin: {model: {name: GIN, hidden_channels: 64, dropout: 0.1}, train: {epochs: 150, lr: 0.003}}
+  genus_cgn_k1: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 1}, train: {epochs: 150, lr: 0.003}}
+  genus_cgn_k3_shuf: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 150, lr: 0.003}, data: {shuffle_rotation: true}}
+  genus_ppgn: {model: {name: PPGN, hidden_channels: 64, dropout: 0.0, use_topology: false}, train: {epochs: 400, lr: 0.001}}
+  genus_tgnr_shuf: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 400, lr: 0.001}, data: {ternary_triples: true, shuffle_rotation: true}}
+  genus_tgnd_shuf: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 400, lr: 0.0001}, data: {shuffle_rotation: true}}
+  genus_cgn_k3: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 150, lr: 0.003}}
+  genus_tgnr: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 400, lr: 0.001}, data: {ternary_triples: true}}
+  genus_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 400, lr: 0.0001}}

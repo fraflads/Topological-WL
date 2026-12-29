@@ -1,0 +1,30 @@
+# Link-direction robustness (Table 9): TGN-R trained on relabelled or coin-flipped link directions.
+# The canonical arm and PPGN are tgnr_e100 and ppgn_e100 of orientability.yaml.  Every MANTRA orientability
+# run stores its probes (canonical, relabelled, coin-flipped and shuffled test inputs) in its manifest.
+
+base:
+  model:
+    name: TGN-R
+    hidden_channels: 64
+    in_channels: 15
+    out_channels: 1
+    num_layers: 4
+    dropout: 0.0
+    readout: sum
+    use_topology: true
+  train:
+    batch_size: 128
+    lr: 0.001
+    weight_decay: 0.0
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    dataset: mantra
+    vmax: 10
+    ternary_triples: true
+seeds: [0, 1, 2, 3, 4]
+
+cells:
+  tgnr_relabelled_e100: {train: {epochs: 100, schedule: cosine, warmup_epochs: 5}, data: {relabel_vertices: true}}
+  tgnr_coinflip_e100: {train: {epochs: 100, schedule: cosine, warmup_epochs: 5}, data: {coinflip_rotation: true}}
+  tgnr_coinflip_e300: {train: {epochs: 300, lr: 0.0003, schedule: constant, warmup_epochs: 5, grad_clip: 0, betas: [0.9, 0.9999]}, data: {coinflip_rotation: true}}

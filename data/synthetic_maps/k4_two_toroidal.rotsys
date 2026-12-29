@@ -1,0 +1,14 @@
+# K4: its two toroidal embeddings.
+# Separated by 2TWL-R, 3TWL-R, 2TWL-D; not by WL, 2WL, 3WL, CWL, 1TWL-D.
+
+# a: faces 4,8
+1: 2 3 4
+2: 1 3 4
+3: 1 2 4
+4: 1 2 3
+
+# b: faces 3,9
+1: 2 3 4
+2: 1 3 4
+3: 1 2 4
+4: 1 3 2

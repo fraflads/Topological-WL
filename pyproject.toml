@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "topological-wl"
+version = "0.2.0"
+description = "Topological Weisfeiler--Leman: expressivity of rotation systems, and GNNs that use them"
+readme = "README.md"
+requires-python = ">=3.10"
+# twl.express needs nothing beyond the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+# Everything twl.neural and Scripts/ import.
+neural = [
+    "torch>=2.4,<2.16",         # torch.serialization.add_safe_globals
+    "torch-geometric>=2.4",     # supplies scatter natively; torch-scatter not needed
+    "numpy>=1.24",
+    "networkx>=3.0",
+    "scikit-learn>=1.3",        # roc_auc_score, the AUROC metrics
+    "rdkit>=2023.9",            # the chirality corpus
+    "pandas",                   # the ChIRo split files are pandas pickles
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+twl-compare = "twl.express.cli:main"
+twl-train = "twl.neural.training.run:main"
+
+[tool.setuptools]
+# Subpackages must be listed explicitly: an entry like "twl" alone ships only
+# the modules directly under it and leaves the installed package unimportable.
+packages = [
+    "twl",
+    "twl.express",
+    "twl.neural",
+    "twl.neural.nn",
+    "twl.neural.models",
+    "twl.neural.transforms",
+    "twl.neural.datasets",
+    "twl.neural.training",
+]
+
+[tool.setuptools.package-data]
+"twl.express" = ["paper_examples/*"]
+

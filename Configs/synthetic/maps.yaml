@@ -1,0 +1,49 @@
+# Embedding identification on the CWL, 2TWL-R and the extended complete groups.
+
+base:
+  model:
+    in_channels: 16
+    out_channels: 40   # replaced by the number of classes in the data
+    num_layers: 4
+    readout: sum
+  train:
+    batch_size: 16
+    warmup_epochs: 10
+    weight_decay: 1.0e-05
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    dataset: synthetic_maps
+    path: data/synthetic_maps/synthetic_maps.json
+    instances_per_embedding: 10
+    seed: 0
+seeds: [0, 1, 2]
+
+cells:
+  maps_cwl_gin: {model: {name: GIN, hidden_channels: 64, dropout: 0.1}, train: {epochs: 300, lr: 0.003}, data: {groups: [CWL], pairs_per_graph: 2}}
+  maps_cwl_cgn_k1: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 1}, train: {epochs: 300, lr: 0.003}, data: {groups: [CWL], pairs_per_graph: 2}}
+  maps_cwl_cgn_k3_shuf: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 300, lr: 0.003}, data: {groups: [CWL], pairs_per_graph: 2, shuffle_rotation: true}}
+  maps_cwl_ppgn: {model: {name: PPGN, hidden_channels: 64, dropout: 0.0, use_topology: false}, train: {epochs: 800, lr: 0.0003}, data: {groups: [CWL], pairs_per_graph: 2}}
+  maps_cwl_tgnr_shuf: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 800, lr: 0.0003}, data: {groups: [CWL], pairs_per_graph: 2, ternary_triples: true, shuffle_rotation: true}}
+  maps_cwl_tgnd_shuf: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 800, lr: 0.0003}, data: {groups: [CWL], pairs_per_graph: 2, shuffle_rotation: true}}
+  maps_cwl_cgn_k3: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 300, lr: 0.003}, data: {groups: [CWL], pairs_per_graph: 2}}
+  maps_cwl_tgnr: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 800, lr: 0.0003}, data: {groups: [CWL], pairs_per_graph: 2, ternary_triples: true}}
+  maps_cwl_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 800, lr: 0.0003}, data: {groups: [CWL], pairs_per_graph: 2}}
+  maps_2twlr_gin: {model: {name: GIN, hidden_channels: 64, dropout: 0.1}, train: {epochs: 300, lr: 0.003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_cgn_k1: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 1}, train: {epochs: 300, lr: 0.003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_cgn_k3_shuf: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 300, lr: 0.003}, data: {groups: [2TWL-R], pairs_per_graph: 2, shuffle_rotation: true}}
+  maps_2twlr_ppgn: {model: {name: PPGN, hidden_channels: 64, dropout: 0.0, use_topology: false}, train: {epochs: 800, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_tgnr_shuf: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 800, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2, ternary_triples: true, shuffle_rotation: true}}
+  maps_2twlr_tgnd_shuf: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 800, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2, shuffle_rotation: true}}
+  maps_2twlr_cgn_k3: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 300, lr: 0.003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_tgnr: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 800, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2, ternary_triples: true}}
+  maps_2twlr_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 800, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_complete_ext_gin: {model: {name: GIN, hidden_channels: 64, dropout: 0.1}, train: {epochs: 300, lr: 0.003}, data: {groups: [complete_ext], pairs_per_graph: 2}}
+  maps_complete_ext_cgn_k1: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 1}, train: {epochs: 300, lr: 0.003}, data: {groups: [complete_ext], pairs_per_graph: 2}}
+  maps_complete_ext_cgn_k3_shuf: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 300, lr: 0.003}, data: {groups: [complete_ext], pairs_per_graph: 2, shuffle_rotation: true}}
+  maps_complete_ext_ppgn: {model: {name: PPGN, hidden_channels: 64, dropout: 0.0, use_topology: false}, train: {epochs: 800, lr: 0.0003}, data: {groups: [complete_ext], pairs_per_graph: 2}}
+  maps_complete_ext_tgnr_shuf: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 800, lr: 0.0003}, data: {groups: [complete_ext], pairs_per_graph: 2, ternary_triples: true, shuffle_rotation: true}}
+  maps_complete_ext_tgnd_shuf: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 800, lr: 0.0003}, data: {groups: [complete_ext], pairs_per_graph: 2, shuffle_rotation: true}}
+  maps_complete_ext_cgn_k3: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 300, lr: 0.003}, data: {groups: [complete_ext], pairs_per_graph: 2}}
+  maps_complete_ext_tgnr: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 800, lr: 0.0003}, data: {groups: [complete_ext], pairs_per_graph: 2, ternary_triples: true}}
+  maps_complete_ext_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 800, lr: 0.0003}, data: {groups: [complete_ext], pairs_per_graph: 2}}

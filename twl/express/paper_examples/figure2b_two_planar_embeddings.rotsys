@@ -1,0 +1,18 @@
+# Figure 2(b): the triangular prism minus one edge, two planar embeddings.
+# Separated by 2TWL-R, 3TWL-R, 1TWL-D, 2TWL-D; not by WL, 2WL, 3WL, CWL.
+
+# a: G, faces 3,3,4,6
+u: a b
+a: u b c
+b: d a u
+c: d v a
+d: v c b
+v: c d
+
+# b: G', faces 3,3,5,5
+u: a b
+a: u b c
+b: d a u
+c: v d a
+d: c v b
+v: c d

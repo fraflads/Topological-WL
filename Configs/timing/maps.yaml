@@ -1,0 +1,27 @@
+# Timing for Appendix G: the 2TWL-R identification cells of Configs/synthetic/maps.yaml at 10 epochs, one seed.
+
+base:
+  model:
+    in_channels: 16
+    out_channels: 40   # replaced by the number of classes in the data
+    num_layers: 4
+    readout: sum
+  train:
+    batch_size: 16
+    warmup_epochs: 10
+    weight_decay: 1.0e-05
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    dataset: synthetic_maps
+    path: data/synthetic_maps/synthetic_maps.json
+    instances_per_embedding: 10
+    seed: 0
+seeds: [0]
+
+cells:
+  maps_2twlr_gin: {model: {name: GIN, hidden_channels: 64, dropout: 0.1}, train: {epochs: 10, lr: 0.003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_ppgn: {model: {name: PPGN, hidden_channels: 64, dropout: 0.0, use_topology: false}, train: {epochs: 10, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_cgn_k3: {model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 10, lr: 0.003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}
+  maps_2twlr_tgnr: {model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 10, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2, ternary_triples: true}}
+  maps_2twlr_tgnd: {model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 10, lr: 0.0003}, data: {groups: [2TWL-R], pairs_per_graph: 2}}

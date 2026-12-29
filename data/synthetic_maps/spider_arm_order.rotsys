@@ -1,0 +1,26 @@
+# A spider with legs of lengths 1, 1, 2, 2 and 3: two planar embeddings that differ in the cyclic order of the legs at the hub.
+# Separated by CWL, 2TWL-R, 3TWL-R, 1TWL-D, 2TWL-D; not by WL, 2WL, 3WL.
+
+# a
+v: v' a b c d
+v': v e
+e: e2 v'
+a: a2 v
+b: v
+c: v
+d: d2 v
+e2: e
+a2: a
+d2: d
+
+# b
+w: w' a b c d
+w': w e
+e: e2 w'
+a: w
+b: w
+c: c2 w
+d: d2 w
+e2: e
+c2: c
+d2: d

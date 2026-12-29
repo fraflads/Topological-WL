@@ -1,0 +1,31 @@
+# Timing for Table 4, synthetic columns: CGN, TGN-R and TGN-D on the four size groups of data/scale_timing
+# in the identification setting of Configs/synthetic/maps.yaml, 10 epochs, one seed.
+# At 80 vertices TGN-D uses batch size 4, the largest that fits in the 10 GiB of our GPU.
+
+base:
+  model:
+    num_layers: 4
+    readout: sum
+  train:
+    batch_size: 16
+    warmup_epochs: 10
+    weight_decay: 1.0e-05
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    dataset: rotsys
+seeds: [0]
+
+cells:
+  scale_n10_cgn: {data: {path: data/scale_timing/n10_x100.rotsys}, model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 10, lr: 0.003}}
+  scale_n10_tgnr: {data: {path: data/scale_timing/n10_x100.rotsys, ternary_triples: true}, model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 10, lr: 0.0003}}
+  scale_n10_tgnd: {data: {path: data/scale_timing/n10_x100.rotsys}, model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 10, lr: 0.0003}}
+  scale_n20_cgn: {data: {path: data/scale_timing/n20_x100.rotsys}, model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 10, lr: 0.003}}
+  scale_n20_tgnr: {data: {path: data/scale_timing/n20_x100.rotsys, ternary_triples: true}, model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 10, lr: 0.0003}}
+  scale_n20_tgnd: {data: {path: data/scale_timing/n20_x100.rotsys}, model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 10, lr: 0.0003}}
+  scale_n40_cgn: {data: {path: data/scale_timing/n40_x100.rotsys}, model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 10, lr: 0.003}}
+  scale_n40_tgnr: {data: {path: data/scale_timing/n40_x100.rotsys, ternary_triples: true}, model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 10, lr: 0.0003}}
+  scale_n40_tgnd: {data: {path: data/scale_timing/n40_x100.rotsys}, model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 10, lr: 0.0003}}
+  scale_n80_cgn: {data: {path: data/scale_timing/n80_x100.rotsys}, model: {name: CGN, hidden_channels: 64, dropout: 0.1, k: 3}, train: {epochs: 10, lr: 0.003}}
+  scale_n80_tgnr: {data: {path: data/scale_timing/n80_x100.rotsys, ternary_triples: true}, model: {name: TGN-R, hidden_channels: 64, dropout: 0.0, use_topology: true}, train: {epochs: 10, lr: 0.0003}}
+  scale_n80_tgnd: {data: {path: data/scale_timing/n80_x100.rotsys}, model: {name: TGN-D, hidden_channels: 64, readout: mean}, train: {epochs: 10, lr: 0.0003, batch_size: 4}}

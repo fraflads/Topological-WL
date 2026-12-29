@@ -1,0 +1,22 @@
+# Figure 2(c): the cube Q3, a planar and a toroidal embedding.
+# Separated by 3TWL-R, 2TWL-D; not by WL, 2WL, 3WL, CWL, 2TWL-R, 1TWL-D.
+
+# a: planar, faces 4,4,4,4,4,4
+1: 5 3 2
+2: 6 1 4
+3: 7 4 1
+4: 8 2 3
+5: 1 6 7
+6: 2 8 5
+7: 3 5 8
+8: 4 7 6
+
+# b: toroidal, faces 6,6,6,6
+1: 5 3 2
+2: 6 4 1
+3: 7 1 4
+4: 8 2 3
+5: 1 7 6
+6: 2 8 5
+7: 3 5 8
+8: 4 6 7

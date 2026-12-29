@@ -1,0 +1,22 @@
+# K4,4: two genus-3 embeddings with the same face sizes 8,8,8,8, from the standard embedding by reversing the rotation at two vertices of one side that are consecutive (a) or opposite (b) in the rotations of the other side.
+# Separated by 3TWL-R, 2TWL-D; not by WL, 2WL, 3WL, CWL, 2TWL-R, 1TWL-D.
+
+# a: vertices 1,2 reversed
+1: 5 8 7 6
+2: 5 8 7 6
+3: 5 6 7 8
+4: 5 6 7 8
+5: 1 2 3 4
+6: 1 2 3 4
+7: 1 2 3 4
+8: 1 2 3 4
+
+# b: vertices 1,3 reversed
+1: 5 8 7 6
+2: 5 6 7 8
+3: 5 8 7 6
+4: 5 6 7 8
+5: 1 2 3 4
+6: 1 2 3 4
+7: 1 2 3 4
+8: 1 2 3 4

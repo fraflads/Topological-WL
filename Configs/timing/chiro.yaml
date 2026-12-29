@@ -1,0 +1,18 @@
+# Timing for Table 3b and Table 4's ChIRo column: the ranking cells of Configs/chiro/rank.yaml at 10 epochs
+# with one warm-up epoch, one seed, and TGN-D at the width and depth of TGN-R with batch size 16 (64 and 32
+# do not fit in the 10 GiB of our GPU).
+
+base:
+  train:
+    weight_decay: 0.0
+    grad_clip: 1.0
+    split_seed: 0
+  data:
+    conformer_sampling: true
+    max_conformers: null
+seeds: [0]
+
+cells:
+  chiro_cgn: {model: {dropout: 0.0, name: CGN, hidden_channels: 256, in_channels: 41, out_channels: 1, num_layers: 6, readout: sum, continuous_input: true, continuous_edges: true, edge_in_channels: 7, k: 3, equivariant_head: true}, train: {epochs: 10, batch_size: 128, lr: 0.0003, warmup_epochs: 1}, data: {dataset: chiro_rank}}
+  chiro_tgnr: {data: {dataset: chiro_rank, ternary_triples: true}, model: {dropout: 0.0, continuous_edges: true, continuous_input: true, edge_in_channels: 7, equivariant_head: true, hidden_channels: 128, in_channels: 41, name: TGN-R, num_layers: 8, out_channels: 1, readout: sum, use_topology: true}, train: {batch_size: 64, epochs: 10, lr: 0.0003, warmup_epochs: 1}}
+  chiro_tgnd: {model: {name: TGN-D, in_channels: 41, hidden_channels: 128, out_channels: 1, num_layers: 8, readout: mean, continuous_input: true, continuous_edges: true, edge_in_channels: 7, equivariant_head: true}, train: {epochs: 10, batch_size: 16, lr: 0.0003, warmup_epochs: 1}, data: {dataset: chiro_rank}}
